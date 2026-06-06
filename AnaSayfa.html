@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Sayfa</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* TOP BAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 15px;
+    background:#151515;
+    position:sticky;
+    top:0;
+}
+
+/* LEFT MENU */
+.leftMenu{
+    display:flex;
+    gap:10px;
+}
+
+.leftMenu button{
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    background:#00c2ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* RIGHT MENU */
+.rightMenu{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* LOGOUT */
+.logoutBtn{
+    background:#ff3b3b;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* USER ICON */
+.userIcon{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#00c2ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    cursor:pointer;
+    color:black;
+    user-select:none;
+}
+
+/* PROFILE BOX */
+.profileBox{
+    display:none;
+    position:absolute;
+    right:15px;
+    top:65px;
+    background:#1c1c1c;
+    padding:15px;
+    border-radius:12px;
+    width:280px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+.profileBox h3{
+    margin-top:0;
+    color:#00c2ff;
+}
+
+.profileBox p{
+    margin:6px 0;
+    font-size:14px;
+}
+
+/* CENTER */
+.center{
+    height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <!-- LEFT -->
+    <div class="leftMenu">
+        <button onclick="location.href='AnaSayfa.html'">Ana Sayfa</button>
+        <button onclick="location.href='DiyetSayfasi.html'">Diyet Programı</button>
+
+        <button onclick="checkPassword('SporSayfasi.html')">Spor Programı</button>
+        <button onclick="checkPassword('AylikOlcum.html')">Aylık Ölçüm</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="rightMenu">
+        <button class="logoutBtn" onclick="logout()">ÇıkışYap</button>
+        <div class="userIcon" onclick="toggleProfile()">Y</div>
+    </div>
+
+</div>
+
+<!-- CENTER -->
+<div class="center">
+    HOŞGELDİN
+</div>
+
+<!-- PROFILE DROPDOWN -->
+<div class="profileBox" id="profileBox">
+
+    <h3>Başlangıç Ölçüleri</h3>
+
+    <p>Kilo: 90</p>
+    <p>Bel: 94</p>
+    <p>Göğüs: 97</p>
+    <p>Omuz: 129</p>
+    <p>Sağ Kol: 38</p>
+    <p>Sol Kol: 36</p>
+    <p>Sağ Bacak: 61</p>
+    <p>Sol Bacak: 61</p>
+    <p>Bilek: 19 cm</p>
+    <p>Boyun: 40 cm</p>
+
+</div>
+
+<script>
+
+/* PROFILE TOGGLE */
+function toggleProfile(){
+    let box = document.getElementById("profileBox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+/* LOGOUT */
+function logout(){
+    alert("Çıkış yapılıyor...");
+    window.location.href = "Giris.html";
+}
+
+
+function checkPassword(page){
+
+    let pass = prompt("Bu sayfa kilitli. Şifreyi gir:");
+
+    if(pass === "coker"){
+        window.location.href = page;
+    } else {
+        alert("Hatalı şifre!");
+    }
+}
+</script>
+
+</body>
+</html>

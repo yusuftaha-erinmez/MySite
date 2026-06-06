@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diyet Programı</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* HEADER */
+.header{
+    background:#151515;
+    padding:15px;
+    font-size:20px;
+    font-weight:bold;
+    color:#00c2ff;
+    text-align:center;
+}
+
+/* NAVBAR ANA KUTU */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 18px;
+    background:linear-gradient(135deg, #151515, #1c1c1c);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* SOL MENÜ */
+.leftMenu{
+    display:flex;
+    gap:10px;
+}
+
+/* SAĞ MENÜ */
+.rightMenu{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* GENEL BUTON STİLİ */
+.navbar button{
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    background:#00c2ff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all 0.2s ease;
+}
+
+/* HOVER EFEKTİ */
+.navbar button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,194,255,0.4);
+}
+
+/* ÇIKIŞ BUTONU ÖZEL */
+.logoutBtn{
+    background:#ff3b3b;
+}
+
+.logoutBtn:hover{
+    box-shadow:0 8px 20px rgba(255,59,59,0.4);
+}
+
+/* USER ICON (YUVARLAK PROFİL) */
+.userIcon{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#00c2ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    color:black;
+    cursor:pointer;
+    transition:all 0.2s ease;
+}
+
+/* HOVER USER ICON */
+.userIcon:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 12px rgba(0,194,255,0.6);
+}
+
+/* WARNING */
+.note{
+    background:#2a2a2a;
+    padding:12px;
+    margin:15px;
+    border-radius:10px;
+    color:#ffcc00;
+    font-weight:bold;
+    text-align:center;
+}
+
+/* DAY CARD */
+.dayCard{
+    background:#1c1c1c;
+    margin:15px;
+    padding:15px;
+    border-radius:12px;
+    border-left:4px solid #00c2ff;
+}
+
+.dayTitle{
+    font-size:18px;
+    font-weight:bold;
+    color:#00c2ff;
+    margin-bottom:10px;
+}
+
+.meal{
+    font-size:14px;
+    margin:6px 0;
+    line-height:1.5;
+}
+
+/* MOBILE FIX */
+@media (max-width:600px){
+    .dayCard{
+        margin:10px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+<div class="navbar">
+
+    <!-- LEFT -->
+    <div class="leftMenu">
+        <button onclick="location.href='AnaSayfa.html'">Ana Sayfa</button>
+        <button onclick="location.href='DiyetSayfasi.html'">Diyet Programı</button>
+
+        <button onclick="checkPassword('SporSayfasi.html')">Spor Programı</button>
+        <button onclick="checkPassword('AylikOlcum.html')">Aylık Ölçüm</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="rightMenu">
+        <button class="logoutBtn" onclick="logout()">ÇıkışYap</button>
+        <div class="userIcon" onclick="toggleProfile()">Y</div>
+    </div>
+
+</div>
+
+<div class="header">
+🍽️ DİYET PROGRAMI
+</div>
+
+<div class="note">
+🚫 EKMEK YOK – ŞEKER YOK – TAM CUTTING DİYET
+</div>
+
+<!-- PAZARTESİ -->
+<div class="dayCard">
+<div class="dayTitle">🟦 PAZARTESİ</div>
+<div class="meal"><b>Sabah:</b> 200 ml su + limon + sirke + tarçın</div>
+<div class="meal"><b>Kahvaltı:</b> 3 yumurta + 50 g yulaf + 200 ml süt</div>
+<div class="meal"><b>Öğle:</b> 150 g tavuk + 1 bardak pirinç (200 ml)</div>
+<div class="meal"><b>Akşam:</b> 200 g yoğurt + 1 kepçe mercimek (150 g)</div>
+</div>
+
+<!-- SALI -->
+<div class="dayCard">
+<div class="dayTitle">🟩 SALI</div>
+<div class="meal"><b>Kahvaltı:</b> 2 yumurta + 1 bardak süt (200 ml)</div>
+<div class="meal"><b>Öğle:</b> 1 kutu ton balığı (160 g) + salata</div>
+<div class="meal"><b>Akşam:</b> 150 g tavuk + 1 su bardağı makarna</div>
+</div>
+
+<!-- ÇARŞAMBA -->
+<div class="dayCard">
+<div class="dayTitle">🟨 ÇARŞAMBA</div>
+<div class="meal"><b>Sabah:</b> 200 ml su + limon + sirke + tarçın</div>
+<div class="meal"><b>Kahvaltı:</b> 3 yumurta + 200 ml süt</div>
+<div class="meal"><b>Öğle:</b> 150 g tavuk + 1 kepçe mercimek (150 g)</div>
+<div class="meal"><b>Akşam:</b> 200 g yoğurt + salata</div>
+</div>
+
+<!-- PERŞEMBE -->
+<div class="dayCard">
+<div class="dayTitle">🟧 PERŞEMBE</div>
+<div class="meal"><b>Kahvaltı:</b> 60 g yulaf + 200 ml süt</div>
+<div class="meal"><b>Öğle:</b> 150 g tavuk + 1 bardak pirinç</div>
+<div class="meal"><b>Akşam:</b> 200 g yoğurt + 1 meyve</div>
+</div>
+
+<!-- CUMA -->
+<div class="dayCard">
+<div class="dayTitle">🟥 CUMA</div>
+<div class="meal"><b>Sabah:</b> 200 ml su + limon + sirke + tarçın</div>
+<div class="meal"><b>Kahvaltı:</b> 3 yumurta</div>
+<div class="meal"><b>Öğle:</b> 150 g tavuk + salata</div>
+<div class="meal"><b>Akşam:</b> 1 kepçe mercimek + 200 g yoğurt</div>
+</div>
+
+<!-- CUMARTESİ -->
+<div class="dayCard">
+<div class="dayTitle">🟪 CUMARTESİ</div>
+<div class="meal"><b>Kahvaltı:</b> 60 g yulaf + 200 ml süt + 1 elma</div>
+<div class="meal"><b>Öğle:</b> 1 kutu ton balığı (160 g) + salata</div>
+<div class="meal"><b>Akşam:</b> 150 g tavuk + 1 su bardağı makarna</div>
+</div>
+
+<!-- PAZAR -->
+<div class="dayCard">
+<div class="dayTitle">⬛ PAZAR</div>
+<div class="meal"><b>Kahvaltı:</b> 2 yumurta + 200 g yoğurt</div>
+<div class="meal"><b>Öğle:</b> 1 kepçe mercimek (150 g)</div>
+<div class="meal"><b>Akşam:</b> 150 g tavuk + salata</div>
+</div>
+
+<script>
+
+function checkPassword(page){
+
+    let pass = prompt("Bu sayfa kilitli. Şifreyi gir:");
+
+    if(pass === "coker"){
+        window.location.href = page;
+    } else {
+        alert("Hatalı şifre!");
+    }
+}
+
+</script>
+
+</body>
+</html>

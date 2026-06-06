@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spor Programı</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* NAVBAR ANA KUTU */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 18px;
+    background:linear-gradient(135deg, #151515, #1c1c1c);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* SOL MENÜ */
+.leftMenu{
+    display:flex;
+    gap:10px;
+}
+
+/* SAĞ MENÜ */
+.rightMenu{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* GENEL BUTON STİLİ */
+.navbar button{
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    background:#00c2ff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all 0.2s ease;
+}
+
+/* HOVER EFEKTİ */
+.navbar button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,194,255,0.4);
+}
+
+/* ÇIKIŞ BUTONU ÖZEL */
+.logoutBtn{
+    background:#ff3b3b;
+}
+
+.logoutBtn:hover{
+    box-shadow:0 8px 20px rgba(255,59,59,0.4);
+}
+
+/* USER ICON (YUVARLAK PROFİL) */
+.userIcon{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#00c2ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    color:black;
+    cursor:pointer;
+    transition:all 0.2s ease;
+}
+
+/* HOVER USER ICON */
+.userIcon:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 12px rgba(0,194,255,0.6);
+}
+
+/* HEADER */
+.header{
+    background:#151515;
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    color:#00c2ff;
+}
+
+/* INFO BOX */
+.info{
+    margin:15px;
+    padding:12px;
+    background:#1c1c1c;
+    border-radius:10px;
+    color:#ffcc00;
+    font-weight:bold;
+}
+
+/* SECTION CARD */
+.card{
+    background:#1c1c1c;
+    margin:15px;
+    padding:15px;
+    border-radius:12px;
+    border-left:4px solid #00c2ff;
+}
+
+.title{
+    font-size:18px;
+    font-weight:bold;
+    color:#00c2ff;
+    margin-bottom:10px;
+}
+
+.item{
+    font-size:14px;
+    margin:6px 0;
+    line-height:1.5;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .card{
+        margin:10px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+<div class="navbar">
+
+    <!-- LEFT -->
+    <div class="leftMenu">
+        <button onclick="location.href='AnaSayfa.html'">Ana Sayfa</button>
+        <button onclick="location.href='DiyetSayfasi.html'">Diyet Programı</button>
+
+        <button onclick="checkPassword('SporSayfasi.html')">Spor Programı</button>
+        <button onclick="checkPassword('AylikOlcum.html')">Aylık Ölçüm</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="rightMenu">
+        <button class="logoutBtn" onclick="logout()">ÇıkışYap</button>
+        <div class="userIcon" onclick="toggleProfile()">Y</div>
+    </div>
+
+</div>
+
+<div class="header">
+💪 SPOR PROGRAMI
+</div>
+
+<div class="info">
+🧠 GENEL SİSTEM: 2–4 set | 8–10 tekrar | 90–120 sn dinlenme | Haftada 4 gün
+</div>
+
+<!-- BOYUN -->
+<div class="card">
+<div class="title">🧠 BOYUN</div>
+<div class="item">Chin tuck – 3x15</div>
+<div class="item">Neck flexion – 3x10</div>
+<div class="item">Neck extension – 3x10</div>
+<div class="item">Side neck raise – 3x10</div>
+<div class="item">Wall posture hold – 2x60 sn</div>
+<div class="item">👉 amaç: kaslı ve düzgün duruş</div>
+</div>
+
+<!-- ÖN KOL -->
+<div class="card">
+<div class="title">💪 ÖN KOL</div>
+<div class="item">Hammer curl – 3x8–10</div>
+<div class="item">Reverse curl – 3x8–10</div>
+<div class="item">Barbell curl – 3x8–10</div>
+<div class="item">Farmer’s walk – 3x40 sn</div>
+</div>
+
+<!-- BİLEK -->
+<div class="card">
+<div class="title">✋ BİLEK / GRIP</div>
+<div class="item">Wrist curl – 3x12</div>
+<div class="item">Reverse wrist curl – 3x12</div>
+<div class="item">Dead hang – max</div>
+<div class="item">Plate pinch hold – 3x30 sn</div>
+</div>
+
+<!-- GÖĞÜS -->
+<div class="card">
+<div class="title">🧍 GÖĞÜS</div>
+<div class="item">Bench press – 4x8–10</div>
+<div class="item">Incline dumbbell press – 3x8–10</div>
+<div class="item">Dumbbell fly – 3x10</div>
+<div class="item">Dips – 3x8–10</div>
+<div class="item">👉 105–110 cm estetik hedef</div>
+</div>
+
+<!-- ARKA KOL -->
+<div class="card">
+<div class="title">🦾 ARKA KOL</div>
+<div class="item">Close grip bench press – 4x8</div>
+<div class="item">Rope pushdown – 3x10</div>
+<div class="item">Overhead extension – 3x10</div>
+<div class="item">Dips – 3x max</div>
+</div>
+
+<!-- KARIN -->
+<div class="card">
+<div class="title">🧱 KARIN</div>
+<div class="item">Hanging leg raise – 3x10</div>
+<div class="item">Cable crunch – 3x10</div>
+<div class="item">Plank – 3x60 sn</div>
+<div class="item">Russian twist – 3x12</div>
+<div class="item">👉 sıkı bel hedefi</div>
+</div>
+
+<!-- ÜST BACAK -->
+<div class="card">
+<div class="title">🦵 ÜST BACAK</div>
+<div class="item">Squat – 4x8</div>
+<div class="item">Leg press – 3x10</div>
+<div class="item">Bulgarian split squat – 3x8</div>
+<div class="item">Romanian deadlift – 3x8–10</div>
+<div class="item">👉 55 cm hedef</div>
+</div>
+
+<!-- ALT BACAK -->
+<div class="card">
+<div class="title">🦿 ALT BACAK</div>
+<div class="item">Standing calf raise – 4x12</div>
+<div class="item">Seated calf raise – 3x12</div>
+<div class="item">Jump rope – 5–10 dk</div>
+<div class="item">Sprint – 5 tur</div>
+<div class="item">👉 45 cm baldır</div>
+</div>
+
+<!-- SIRT -->
+<div class="card">
+<div class="title">🧱 SIRT</div>
+<div class="item">Pull-up – 4x max</div>
+<div class="item">Lat pulldown – 4x8–10</div>
+<div class="item">Barbell row – 3x8–10</div>
+<div class="item">Seated cable row – 3x10</div>
+<div class="item">Face pull – 3x12–15</div>
+</div>
+
+<!-- KANAT -->
+<div class="card">
+<div class="title">🪽 KANAT</div>
+<div class="item">Wide pull-up – 4x max</div>
+<div class="item">Lat pulldown wide – 3x8–10</div>
+<div class="item">Straight arm pulldown – 3x10</div>
+<div class="item">One arm row – 3x8–10</div>
+<div class="item">👉 V-taper görünüm</div>
+</div>
+
+<script>
+
+function checkPassword(page){
+
+    let pass = prompt("Bu sayfa kilitli. Şifreyi gir:");
+
+    if(pass === "coker"){
+        window.location.href = page;
+    } else {
+        alert("Hatalı şifre!");
+    }
+}
+
+</script>
+
+</body>
+</html>
